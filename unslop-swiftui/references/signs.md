@@ -84,3 +84,4 @@ Check the screenshot and the view code against every section. Each line is a sig
 - Every app of yours sharing one layout, type, and palette → let each product's direction decide
 
 ---
+Adapted from unslop by Damir Sokolovsky (github.com/heydamir/unslop), CC BY 4.0. Changes: translated to SwiftUI, platform signs added, landing-page and RTL sections removed.

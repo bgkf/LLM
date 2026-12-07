@@ -1,28 +1,46 @@
-# Python UI defaults + unslop-python
+# unslop-python
 
-Two parts: a rule that sets defaults while you write Python that produces visible output, and a skill that reviews and fixes that output once it runs. Covers web app UIs, terminal output and charts.
+Keeps Python output from looking generic or AI-generated: web app UIs, terminal output and charts. It comes in two parts: a rule that sets defaults while you build, and a skill that reviews the output once the code runs.
 
-## Files and locations
+## Files and where they live
 
-| Part | File | Lives in |
+| File | Location | Loads |
 |---|---|---|
-| Defaults rule | `python-ui.md` | `~/.claude/rules/` (all projects) or `<project>/.claude/rules/` (one project) |
-| Review skill | `unslop-python/SKILL.md`, `unslop-python/references/{web,terminal,charts}.md` | `~/.claude/skills/unslop-python/` |
+| `python-ui.md` (rule) | `~/.claude/rules/python-ui.md` | Automatically, when Claude reads or edits `.py` files, `.streamlit/config.toml`, or template HTML/CSS |
+| `SKILL.md` | `~/.claude/skills/unslop-python/SKILL.md` | When invoked (`/unslop-python`) or when relevant |
+| `references/web.md` | `~/.claude/skills/unslop-python/references/` | For Streamlit, Gradio, NiceGUI, HTML templates |
+| `references/terminal.md` | same folder | For CLIs, Rich, Textual, logging |
+| `references/charts.md` | same folder | For matplotlib, seaborn, plotly |
+| `README.md` | `~/.claude/skills/unslop-python/README.md` | Never; for you only |
 
-## Defaults rule
+Don't put this README in `~/.claude/rules/`: Claude Code loads every `.md` file there as a rule.
 
-- Loads automatically when Claude reads or edits `.py` files, `.streamlit/config.toml`, or HTML templates and CSS.
-- Sets shared rules (no emoji, one accent, plain copy, one number format) plus sections for web UIs, terminal output and charts.
-- A project's own theme or style module takes priority.
-- It also loads for Python code with no visible output. Narrow `paths` if your UI code lives in predictable places.
+## Rule: `python-ui.md`
 
-## Review skill
+Default target values for each kind of output:
+- **Everywhere:** no emoji, one accent color, plain copy, one number format.
+- **Web:** theme config, neutral colors, spacing, Streamlit specifics.
+- **Terminal:** a Rich `Theme`, `NO_COLOR` support, data to stdout and messages to stderr, tables, errors.
+- **Charts:** color, chart type, titles, formatting, one shared style module.
 
-- Use it on code that runs: "unslop this Streamlit app", "review this CLI's output", "clean up this chart".
-- Reads only the reference it needs:
-  - `web.md`: Streamlit, Gradio, NiceGUI, templates. Playwright screenshots in light, dark and mobile.
-  - `terminal.md`: CLIs, Rich, Textual, logging. Captures at 100 and 60 columns, `NO_COLOR`, piped, errors and `--help`.
-  - `charts.md`: matplotlib, seaborn, plotly. PNG at the size it's shown.
-- Steps: capture → audit → direction → **waits for your approval** → nine passes → re-capture and check → report.
-- May create a single theme or style file (`config.toml`, Rich `Theme`, `chart_style.py`) and flags it when it does.
-- Optional tools: Playwright (web screenshots) and kaleido (plotly PNGs). It asks before installing either.
+It loads for all Python files, including ones with no visible output. If your UI code lives in predictable places, narrow its `paths`.
+
+## Skill: `unslop-python`
+
+The review step, for code that already runs:
+
+1. Pick the kind of output and read its reference.
+2. Capture the output, as the reference describes.
+3. Audit it.
+4. Choose a mode.
+5. Write a direction.
+6. **Stop for your approval.**
+7. Fix in nine passes.
+8. Re-capture and check.
+9. Report.
+
+It fixes things in a theme or style file rather than at each call site, and may create one, which the report flags. Capture may need Playwright (web) or kaleido (plotly); the skill asks before installing either.
+
+## Credit
+
+Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. Changes: rewritten for Python web UIs, terminal output and charts; terminal and chart rules added.

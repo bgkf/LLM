@@ -1,24 +1,37 @@
-# SwiftUI UI defaults + unslop-swiftui
+# unslop-swiftui
 
-Two parts: a rule that sets UI defaults while you write SwiftUI, and a skill that reviews and fixes a screen once it builds.
+Keeps SwiftUI screens from looking generic or AI-generated. It comes in two parts: a rule that sets defaults while you build, and a skill that reviews a screen once it builds.
 
-## Files and locations
+## Files and where they live
 
-| Part | File | Lives in |
+| File | Location | Loads |
 |---|---|---|
-| Defaults rule | `swiftui-ui.md` | `~/.claude/rules/` (all projects) or `<project>/.claude/rules/` (one project) |
-| Review skill | `unslop-swiftui/SKILL.md`, `unslop-swiftui/references/signs.md` | `~/.claude/skills/unslop-swiftui/` |
+| `swiftui-ui.md` (rule) | `~/.claude/rules/swiftui-ui.md` | Automatically, when Claude reads or edits a `.swift` file |
+| `SKILL.md` | `~/.claude/skills/unslop-swiftui/SKILL.md` | When invoked (`/unslop-swiftui`) or when relevant |
+| `references/signs.md` | `~/.claude/skills/unslop-swiftui/references/signs.md` | Read by the skill during the audit |
+| `README.md` | `~/.claude/skills/unslop-swiftui/README.md` | Never; for you only |
 
-## Defaults rule
+Don't put this README in `~/.claude/rules/`: Claude Code loads every `.md` file there as a rule.
 
-- Loads automatically when Claude reads or edits a `.swift` file (`paths: "**/*.swift"`).
-- Sets spacing, color, type, radius, icon, chart and motion defaults in SwiftUI terms.
-- Precedence: Apple HIG > the project's design system > this rule.
-- To confirm it loaded, open a Swift file in Claude Code and run `/memory`.
+## Rule: `swiftui-ui.md`
 
-## Review skill
+The target values for SwiftUI views: spacing, color, type, radii, icons, charts, motion, plus a short list of don'ts. Apple's HIG takes priority over it, and a project's own design system takes priority over both. A project-level copy in `<project>/.claude/rules/` adds to it; keep the two consistent.
 
-- Use it on a screen that builds: "unslop this view" or "review the look of `SettingsView`".
-- Steps: screenshots (light, dark, largest Dynamic Type) → audit against `signs.md` → direction → **waits for your approval** → nine passes → re-screenshot and check → report.
-- Takes its target values from the defaults rule.
-- iOS screenshots come from the Simulator via `xcrun simctl`. On macOS it asks you for a window screenshot.
+## Skill: `unslop-swiftui`
+
+The review step, for a screen that already builds:
+
+1. Screenshot it in the iOS Simulator in light mode, dark mode and the largest text size. On macOS, you supply the screenshot.
+2. Audit against `signs.md`.
+3. Choose a mode: heavy, polish or none.
+4. Write a five-line direction.
+5. **Stop for your approval.**
+6. Fix in nine passes.
+7. Re-screenshot and check.
+8. Report.
+
+It takes its target values from the rule.
+
+## Credit
+
+Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. Changes: translated to SwiftUI; web, landing-page, RTL and story-video material removed.

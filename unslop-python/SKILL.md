@@ -9,6 +9,8 @@ Run this on code that already runs. Keep the chrome quiet and let the content ca
 
 **Target values** come from the Python UI defaults rule (`~/.claude/rules/python-ui.md`, or the project's `.claude/rules/`). It loads automatically when you open Python files. If it isn't in context, read it. A project's own theme or style module takes priority over it.
 
+**Reviewer agent:** if the `unslop-python-reviewer` agent is installed, hand steps 0–4 to it in `audit` mode and step 7 to it in `verify` mode. Then present its audit and direction at the gate (step 5) and apply the passes yourself. The agent never edits project files, and checking the result with fresh context keeps the work from grading itself. Without the agent, do every step here.
+
 ## 0. Pick the surface and its reference
 
 | Surface | Read |
@@ -83,3 +85,4 @@ Run the code again, capture the same set as `after-*`, and compare it with the b
 - What to test, from the reference's checks (for example: dark theme, mobile width, 80 columns, `NO_COLOR`, piped output, colorblind view).
 
 ---
+Adapted from unslop by Damir Sokolovsky (github.com/heydamir/unslop), CC BY 4.0. Changes: rewritten for Python web UIs, terminal output and charts.

@@ -9,6 +9,8 @@ Run this on a screen that already builds. Keep the app's chrome quiet and put th
 
 **Target values** come from the SwiftUI UI defaults rule (`~/.claude/rules/swiftui-ui.md`, or the project's `.claude/rules/`). It loads automatically when you open Swift files. If it isn't in context, read it. A project's own design system takes priority over it, and Apple's HIG takes priority over both.
 
+**Reviewer agent:** if the `unslop-swift-reviewer` agent is installed, hand steps 1–4 to it in `audit` mode and step 7 to it in `verify` mode. Then present its audit and direction at the gate (step 5) and apply the passes yourself. The agent never edits, and checking the result with fresh context keeps the work from grading itself. Without the agent, do every step here.
+
 ## 1. Look at the screen
 
 Find the view files that render the screen and get screenshots. You can't judge spacing or hierarchy from code alone.
@@ -94,3 +96,4 @@ Rebuild, take the same screenshots as `after-*.png`, and compare them with the b
 - What to test: light and dark mode, the largest Dynamic Type, Reduce Motion, VoiceOver on changed controls, and the screens that share the edited components.
 
 ---
+Adapted from unslop by Damir Sokolovsky (github.com/heydamir/unslop), CC BY 4.0. Changes: rewritten for SwiftUI and the iOS Simulator; web, landing-page, RTL and story-video material removed.
